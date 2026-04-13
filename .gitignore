@@ -1,0 +1,10 @@
+.env 
+airflow-env/ 
+logs/ 
+airflow.db 
+simple_auth_manager_passwords.json.generated 
+__pycache__/ 
+target/
+dbt_packages/ 
+*.pyc
+package-lock.yml

@@ -1,0 +1,38 @@
+models:
+  - name: mart_latest_prices
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+          - unique
+          - accepted_values:
+              values: ['BTC', 'ETH', 'SOL', 'DOGE', 'ADA', 'XRP']
+      - name: price_usd
+        tests:
+          - not_null
+      - name: volume_24h_usd
+        tests:
+          - not_null
+      - name: fetched_at
+        tests:
+          - not_null
+          
+  - name: mart_daily_avg
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: day
+        tests:
+          - not_null
+      - name: avg_price_usd
+        tests:
+          - not_null
+      - name: avg_volume_24h_usd
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - symbol
+            - day
